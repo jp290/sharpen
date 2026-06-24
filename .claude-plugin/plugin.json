@@ -1,0 +1,16 @@
+{
+  "name": "sharpen",
+  "description": "Two lightweight slash commands — /sharpen (prompt compiler) and /gosharp (execute under sharpened discipline) — that complement a strong model with minimal targeted nudges instead of heavy orchestration.",
+  "version": "1.0.0",
+  "author": {
+    "name": "jp290"
+  },
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "prompt-compiler",
+    "slash-commands",
+    "claude-code",
+    "productivity"
+  ]
+}

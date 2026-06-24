@@ -1,0 +1,14 @@
+{
+  "name": "sharpen",
+  "owner": {
+    "name": "jp290"
+  },
+  "description": "Prompt-sharpening slash commands for Claude Code.",
+  "plugins": [
+    {
+      "name": "sharpen",
+      "source": "./",
+      "description": "/sharpen (prompt compiler) + /gosharp (execute under sharpened discipline)."
+    }
+  ]
+}
