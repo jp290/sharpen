@@ -6,9 +6,9 @@ They are deliberately small. The bet behind them: a frontier model already has t
 
 ## What they do
 
-**`/sharpen <prompt>`** — A prompt compiler. Takes your rough prompt, mines the session context it arrives in, classifies the task type, compiles for its destination (steering the current session vs briefing a fresh agent that shares none of your context), applies the right amplifiers, and returns a refined prompt you can use anywhere. It does **not** execute the task — it reshapes the prompt so whoever runs it does better work.
+**`/sharpen <prompt>`** — A prompt compiler. Takes your rough prompt, mines the session context it arrives in, compiles for its destination (steering the current session vs briefing a fresh executor that shares none of your context), and **doses the discipline** — the few lines this task actually needs, chosen by expected failure mode, not the maximum amplifier set. Context always survives compilation; discipline gets what's left. When the refined prompt targets this session and the intent is clearly "do this", it keeps going and executes it — no pasting the output back. For a fresh executor, or when you only wanted the prompt, it stops at the prompt.
 
-**`/gosharp <prompt>`** — Sharpen *and* execute in one shot. Situates the task in the current conversation, restates your intent visibly so you can catch a misread, names the files it will touch and what "done" means, applies the same task-type amplifiers while it works, argues against its own conclusions before finalizing, then delivers. Self-contained — works with or without a `CLAUDE.md`.
+**`/gosharp <request>`** — An executor, not a compiler. Restates your intent visibly so you can catch a misread, matches its breadth to yours (broad stays broad), then derives its own checks from the task — where would a default pass satisfice, what's unverified, what shape should the answer take — rather than working a fixed list. Says what "done" looks like before starting, verifies before claiming done, and argues against its own conclusion before presenting. The deliverable is the result — not a plan for it, not a rewritten prompt.
 
 Both are **explicitly invoked only** (`disable-model-invocation`) — they never auto-trigger. You reach for them on purpose.
 
@@ -22,6 +22,13 @@ Most prompts are underspecified. "Review this code" produces shallow output beca
 - **Requirement alignment** — "implement exactly what's asked" prevents gold-plating that misses the core ask.
 - **Coverage honesty** — forces the model to state what it examined and what it skipped.
 - **Self-critique** — argue against your own conclusion before finalizing, and change the answer if the counter-argument wins.
+
+## What's new in 3.0
+
+- **Dosed discipline** — `/sharpen` picks the few lines a task actually needs, by expected failure, instead of applying every amplifier: a strong executor on familiar ground gets a check or two (it fails by stopping early, not by reasoning badly); an edge-of-capability task or unknown executor earns more. Thinking tasks get questions, not contracts.
+- **Compile, then execute** — `/sharpen` now executes the refined prompt when it's clearly a this-session "do this" — the round-trip of pasting its output back is gone. Prompts compiled for a fresh executor still stop at the prompt.
+- **Free self-checks in `/gosharp`** — instead of fixed task-type amplifier blocks, it derives what most needs checking from the task at hand and holds those questions loosely while working: they steer, they don't demand answers.
+- **Context-first compilation** — files, state, and constraints always survive; discipline is woven into the task with the space that's left, never appended as a generic block.
 
 ## What's new in 2.0
 
